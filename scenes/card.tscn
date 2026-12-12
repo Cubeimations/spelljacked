@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://c3baan1fwtw6e"]
+
+[ext_resource type="Script" uid="uid://caf2mv8dacys6" path="res://scripts/card.gd" id="1_d81rb"]
+[ext_resource type="Texture2D" uid="uid://b3ar35nouc7yb" path="res://assets/card_back.png" id="2_ktuci"]
+[ext_resource type="Texture2D" uid="uid://i7twywchvf8u" path="res://assets/card_front.png" id="3_kg30u"]
+[ext_resource type="Texture2D" uid="uid://leym0jrkcikg" path="res://assets/jack.png" id="4_6ligt"]
+[ext_resource type="Texture2D" uid="uid://bt7vc7y6mw6y2" path="res://assets/king.png" id="5_8w5pg"]
+[ext_resource type="Texture2D" uid="uid://bko2k4ltt1lo8" path="res://assets/queen.png" id="6_nvopj"]
+[ext_resource type="Texture2D" uid="uid://bdhtd7jn2g1f8" path="res://assets/hearts.png" id="6_we8pq"]
+[ext_resource type="Texture2D" uid="uid://bpckn7m70m1a5" path="res://assets/club.png" id="7_1yd6c"]
+[ext_resource type="Texture2D" uid="uid://cii5dho3il5s" path="res://assets/diamonds.png" id="8_we8pq"]
+[ext_resource type="Texture2D" uid="uid://ctaxt228wonqm" path="res://assets/spades.png" id="9_4wvaf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1yd6c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6snss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ktuci")
+}],
+"loop": 1,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kg30u")
+}],
+"loop": 1,
+"name": &"front",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ccrme"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_1yd6c")
+}],
+"loop": 1,
+"name": &"clubs",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_we8pq")
+}],
+"loop": 1,
+"name": &"diamonds",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_we8pq")
+}],
+"loop": 1,
+"name": &"hearts",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_4wvaf")
+}],
+"loop": 1,
+"name": &"spades",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1yd6c"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"ace",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_6ligt")
+}],
+"loop": 1,
+"name": &"jack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_8w5pg")
+}],
+"loop": 1,
+"name": &"king",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_nvopj")
+}],
+"loop": 1,
+"name": &"queen",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6snss"]
+size = Vector2(138, 158)
+
+[node name="card" type="Control" unique_id=1559206895]
+custom_minimum_size = Vector2(170, 200)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 244.0
+offset_bottom = 243.0
+script = ExtResource("1_d81rb")
+
+[node name="Panel" type="Panel" parent="." unique_id=1707601934]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 110.0
+offset_right = 173.0
+offset_bottom = 330.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1yd6c")
+
+[node name="card_back" type="AnimatedSprite2D" parent="." unique_id=553832372]
+position = Vector2(94, 221)
+sprite_frames = SubResource("SpriteFrames_6snss")
+animation = &"front"
+
+[node name="card_front" type="Control" parent="." unique_id=1097851521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 94.0
+offset_top = 221.0
+offset_right = 94.0
+offset_bottom = 221.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ace" type="AnimatedSprite2D" parent="card_front" unique_id=372485576]
+position = Vector2(1, 0)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ccrme")
+autoplay = "default"
+
+[node name="face" type="AnimatedSprite2D" parent="card_front" unique_id=503604963]
+position = Vector2(2, -8.999999)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_1yd6c")
+autoplay = "default"
+
+[node name="GridC" type="GridContainer" parent="card_front" unique_id=1334012528]
+layout_mode = 0
+offset_left = -17.0
+offset_top = -61.0
+offset_right = 23.0
+offset_bottom = -21.0
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 40
+columns = 3
+
+[node name="vals" type="Control" parent="." unique_id=1829748820]
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 149.0
+offset_right = 68.0
+offset_bottom = 189.0
+
+[node name="Suit" type="Label" parent="vals" unique_id=41416777]
+visible = false
+layout_mode = 0
+offset_top = 24.0
+offset_right = 44.0
+offset_bottom = 47.0
+text = "Suit:"
+
+[node name="Rank" type="Label" parent="vals" unique_id=143587351]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -31.0
+offset_right = 48.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.26865903, 0.07069556, 0.088413455, 1)
+theme_override_font_sizes/font_size = 20
+text = "10"
+
+[node name="Rank2" type="Label" parent="vals" unique_id=1023806972]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 152.0
+offset_right = 153.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.26865903, 0.07069556, 0.088413455, 1)
+theme_override_font_sizes/font_size = 20
+text = "10"
+
+[node name="Value" type="Label" parent="vals" unique_id=2097251170]
+visible = false
+layout_mode = 0
+offset_top = 48.0
+offset_right = 48.0
+offset_bottom = 71.0
+text = "Value:"
+
+[node name="card" type="Area2D" parent="." unique_id=1712315898]
+position = Vector2(28, 149)
+
+[node name="card" type="CollisionShape2D" parent="card" unique_id=1517143235]
+position = Vector2(68, 76)
+shape = SubResource("RectangleShape2D_6snss")
+
+[node name="Panel2" type="Panel" parent="." unique_id=351230679]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 9.0
+offset_right = 172.0
+offset_bottom = 98.0
+
+[node name="Label2" type="Label" parent="Panel2" unique_id=982903016]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 163.0
+offset_bottom = 89.0
+text = "name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="swap" type="Button" parent="." unique_id=582076562]
+visible = false
+layout_mode = 0
+offset_left = 18.0
+offset_top = 106.0
+offset_right = 178.0
+offset_bottom = 337.0
+
+[connection signal="mouse_entered" from="Panel" to="." method="_on_panel_mouse_entered"]
+[connection signal="mouse_exited" from="Panel" to="." method="_on_panel_mouse_exited"]
+[connection signal="pressed" from="swap" to="." method="_on_swap_pressed"]

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dbswf5f4slwb5"]
+
+[ext_resource type="Texture2D" uid="uid://leym0jrkcikg" path="res://assets/jack.png" id="1_0piiw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6snss"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0piiw")
+}],
+"loop": 1,
+"name": &"jack",
+"speed": 5.0
+}]
+
+[node name="card_front" type="Control" unique_id=1097851521]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=503604963]
+sprite_frames = SubResource("SpriteFrames_6snss")
+animation = &"jack"
+autoplay = "default"

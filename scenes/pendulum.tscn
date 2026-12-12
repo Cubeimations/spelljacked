@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bpe2dc7lpw76q"]
+
+[ext_resource type="Script" uid="uid://jyj1ee1gixdo" path="res://scripts/pendulum.gd" id="1_wbf35"]
+[ext_resource type="AudioStream" uid="uid://1lbnhetjjo7q" path="res://audio/freesound_community-water-bottle-sloshing-80559.mp3" id="2_301do"]
+
+[node name="Pendulum" type="Node2D" unique_id=740982854]
+script = ExtResource("1_wbf35")
+pivot_point = Vector2(100, 50)
+end_position = Vector2(100, 200)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1733799743]
+position = Vector2(277, 84)
+
+[node name="Button" type="Button" parent="." unique_id=1466981475]
+visible = false
+offset_left = -14.0
+offset_top = -12.0
+offset_right = 16.0
+offset_bottom = 14.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1281758396]
+stream = ExtResource("2_301do")
+autoplay = true
+bus = &"sfx"
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

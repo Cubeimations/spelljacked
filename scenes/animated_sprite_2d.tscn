@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bcwgis8a473eo"]
+
+[ext_resource type="Texture2D" uid="uid://cii5dho3il5s" path="res://assets/diamonds.png" id="1_2ccxi"]
+[ext_resource type="Texture2D" uid="uid://ctaxt228wonqm" path="res://assets/spades.png" id="1_7k5lx"]
+[ext_resource type="Texture2D" uid="uid://bpckn7m70m1a5" path="res://assets/club.png" id="1_gn1jp"]
+[ext_resource type="Texture2D" uid="uid://bdhtd7jn2g1f8" path="res://assets/hearts.png" id="2_gn1jp"]
+
+[sub_resource type="GDScript" id="GDScript_gakri"]
+script/source = "extends Control
+
+var type = \"default\"
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	$AnimatedSprite2D.play(type)
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ccrme"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gn1jp")
+}],
+"loop": 1,
+"name": &"clubs",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2ccxi")
+}],
+"loop": 1,
+"name": &"diamonds",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gn1jp")
+}],
+"loop": 1,
+"name": &"hearts",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7k5lx")
+}],
+"loop": 1,
+"name": &"spades",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=1070477895]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1116.0
+offset_bottom = -604.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_gakri")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=283274640]
+position = Vector2(15, 17)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ccrme")
+animation = &"hearts"

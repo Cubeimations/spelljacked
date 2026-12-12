@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://jukpyune6s5q"]
+
+[ext_resource type="Script" uid="uid://d0kgrrgfkdj47" path="res://scripts/endscreen.gd" id="1_cuen1"]
+[ext_resource type="PackedScene" uid="uid://dit8hrnug25o8" path="res://scenes/loading_screen.tscn" id="1_dt0yg"]
+
+[sub_resource type="Gradient" id="Gradient_sa3yf"]
+offsets = PackedFloat32Array(0.07081545, 1)
+colors = PackedColorArray(0, 0, 0, 0.14901961, 1, 1, 1, 0.2)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cuen1"]
+gradient = SubResource("Gradient_sa3yf")
+fill_to = Vector2(0.98805463, 1)
+
+[node name="Control" type="Control" unique_id=268631535]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cuen1")
+
+[node name="LoadingScreen" parent="." unique_id=1464650526 instance=ExtResource("1_dt0yg")]
+layout_mode = 1
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 10.0
+offset_bottom = -5.0
+
+[node name="TextureRect" type="TextureRect" parent="LoadingScreen" unique_id=1768841716]
+layout_mode = 0
+offset_right = 1169.0
+offset_bottom = 652.0
+texture = SubResource("GradientTexture2D_cuen1")
+
+[node name="Label" type="Label" parent="." unique_id=1966547619]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 275.0
+offset_right = 944.0
+offset_bottom = 579.0
+theme_override_font_sizes/font_size = 100
+text = "You Win!"
+
+[node name="Button" type="Button" parent="." unique_id=1489522351]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 10.0
+offset_right = 128.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.43013895, 0.0003787409, 0.5007965, 1)
+theme_override_font_sizes/font_size = 140
+text = "X"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

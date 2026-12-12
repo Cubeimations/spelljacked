@@ -1,0 +1,370 @@
+[gd_scene format=3 uid="uid://dcbm53tllkh6e"]
+
+[ext_resource type="Texture2D" uid="uid://0ochwb1p1hpq" path="res://assets/bottle.png" id="1_ipndw"]
+[ext_resource type="Script" uid="uid://brof4vwjn63r4" path="res://scripts/spell.gd" id="1_wkwhk"]
+[ext_resource type="Texture2D" uid="uid://dkw6sy7xtnfxn" path="res://assets/3_down_potion.png" id="2_2tym5"]
+[ext_resource type="Texture2D" uid="uid://rs25m2nwg4wy" path="res://assets/mask.png" id="2_om5k2"]
+[ext_resource type="Texture2D" uid="uid://dk4cl1nfjutnl" path="res://assets/gamblersbrewbottle.png" id="3_0bo3g"]
+[ext_resource type="Texture2D" uid="uid://c43isc15we6b2" path="res://assets/fortune_seeker_bottle.png" id="3_2le3b"]
+[ext_resource type="Texture2D" uid="uid://b6uju8g6scpqe" path="res://assets/forcedrawpotion.png" id="3_agqd1"]
+[ext_resource type="Texture2D" uid="uid://c428vof50tmtu" path="res://assets/3_up_potion.png" id="3_uiofm"]
+[ext_resource type="PackedScene" uid="uid://bpe2dc7lpw76q" path="res://scenes/pendulum.tscn" id="4_3nstc"]
+[ext_resource type="Script" uid="uid://dy6br03sqigrw" path="res://scripts/liquid.gd" id="5_7kvbf"]
+[ext_resource type="Texture2D" uid="uid://deacfr8ad3lmq" path="res://assets/3_up_potion_liquid.png" id="5_dc6u6"]
+[ext_resource type="Texture2D" uid="uid://bfqsbio4idmag" path="res://assets/3_down_liquid.png" id="5_tdbgk"]
+[ext_resource type="Texture2D" uid="uid://cwsav5wmnl6xj" path="res://assets/card_swapper.png" id="5_yl01e"]
+[ext_resource type="Texture2D" uid="uid://chw2qx8y820ja" path="res://assets/cardmelter.png" id="6_agqd1"]
+[ext_resource type="Texture2D" uid="uid://d31pjcx6o3ukk" path="res://assets/gamblersbrewliquid.png" id="7_802a8"]
+[ext_resource type="Texture2D" uid="uid://bjqvsiop2koir" path="res://assets/card_swapperliquid.png" id="10_2q8qp"]
+[ext_resource type="Texture2D" uid="uid://ctq6obum6dh42" path="res://assets/winnersbrew.png" id="10_ek2c6"]
+[ext_resource type="Texture2D" uid="uid://dwvhx01ycub2i" path="res://assets/fortune_seeker_liquid.png" id="10_w1u6u"]
+[ext_resource type="Texture2D" uid="uid://3rwvdwyr3dil" path="res://assets/forcedrawliquid.png" id="11_w1u6u"]
+[ext_resource type="Texture2D" uid="uid://botfce4h2mecd" path="res://assets/cardmelterliquid.png" id="13_3xep2"]
+[ext_resource type="Texture2D" uid="uid://r4lhgfmhu33w" path="res://assets/winnersbrewliquid.png" id="18_3xep2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7kvbf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uiofm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dc6u6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6snss"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2tym5")
+}],
+"loop": 1,
+"name": &"do3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_agqd1")
+}],
+"loop": 1,
+"name": &"fod",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2le3b")
+}],
+"loop": 1,
+"name": &"fos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_0bo3g")
+}],
+"loop": 1,
+"name": &"gab",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ipndw")
+}],
+"loop": 1,
+"name": &"m",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_agqd1")
+}],
+"loop": 1,
+"name": &"pam",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_yl01e")
+}],
+"loop": 1,
+"name": &"sws",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_uiofm")
+}],
+"loop": 1,
+"name": &"up3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_ek2c6")
+}],
+"loop": 1,
+"name": &"wib",
+"speed": 5.0
+}]
+
+[sub_resource type="Shader" id="Shader_wkwhk"]
+code = "shader_type canvas_item;
+
+uniform float angleI = 0;
+uniform float filled = 0.5;
+uniform float speed = 10.0;
+void vertex() {
+	
+}
+
+void fragment() {
+	float alpha = 0.0;
+	vec2 uv  = UV;
+	
+	vec4 current_colour = texture(TEXTURE, UV);
+	float gradient = tan(angleI);
+	float angle = mod(angleI, TAU);
+	// (x-0.5)^2 + (y-0.5)^2 = filled^2
+	vec2 up_dir = vec2(sin(angle), -cos(angle));
+	vec2 centre = vec2(0.5, 0.5) + up_dir * (filled - 0.5);
+	
+	if (abs(cos(angle)) < 0.0001) {
+		angle += 0.0001;
+	}
+	
+	// create y = mx + c, c = y -mx
+	float c = centre.y-centre.x*gradient;
+	float line_y = gradient*uv.x+c;
+	if (angle < PI * 0.5 || angle > PI * 1.5) {
+		if (uv.y < line_y+0.05*sin(uv.x*2.0*PI+TIME*speed/1.5)) {
+			current_colour.a = 0.0;
+		}
+		if (uv.y < line_y+0.1+0.05*sin(uv.x*2.0*PI+TIME*speed)) {
+			current_colour.r *= 0.8;
+			current_colour.g *= 0.8;
+			current_colour.b *= 0.8;
+		}
+	}
+	else {
+		if (uv.y > line_y+0.05*sin(uv.x*2.0*PI+TIME*speed/1.5)) {
+			current_colour.a = 0.0;
+		}
+		if (uv.y > line_y+0.1+0.05*sin(uv.x*2.0*PI+TIME*speed)) {
+			current_colour.r *= 0.8;
+			current_colour.g *= 0.8;
+			current_colour.b *= 0.8;
+		}
+	}
+	
+
+
+	COLOR = current_colour;
+	
+	COLOR = vec4(current_colour);
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6snss"]
+resource_local_to_scene = true
+shader = SubResource("Shader_wkwhk")
+shader_parameter/angleI = 0.0
+shader_parameter/filled = 0.5
+shader_parameter/speed = 10.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ol3gn"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_tdbgk")
+}],
+"loop": 1,
+"name": &"do3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_w1u6u")
+}],
+"loop": 1,
+"name": &"fod",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_w1u6u")
+}],
+"loop": 1,
+"name": &"fos",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_802a8")
+}],
+"loop": 1,
+"name": &"gab",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_om5k2")
+}],
+"loop": 1,
+"name": &"m",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_3xep2")
+}],
+"loop": 1,
+"name": &"pam",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_2q8qp")
+}],
+"loop": 1,
+"name": &"sws",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_dc6u6")
+}],
+"loop": 1,
+"name": &"up3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_3xep2")
+}],
+"loop": 1,
+"name": &"wib",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wkwhk"]
+bg_color = Color(0.25882354, 0.5058824, 0.47058824, 0.76862746)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6snss"]
+radius = 42.0
+
+[node name="Spell" type="Control" unique_id=1520332913]
+z_index = 5
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 87.0
+offset_top = 147.0
+offset_right = -876.0
+offset_bottom = -349.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wkwhk")
+
+[node name="Button" type="Button" parent="." unique_id=2015872296]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 50.0
+offset_right = 103.0
+offset_bottom = 187.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7kvbf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_uiofm")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dc6u6")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=879623078]
+position = Vector2(-191, -38)
+
+[node name="Bottle" type="AnimatedSprite2D" parent="Node2D" unique_id=1960999033]
+z_index = 1
+position = Vector2(233, 157)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_6snss")
+animation = &"wib"
+
+[node name="liquid" type="AnimatedSprite2D" parent="Node2D" unique_id=671408]
+z_as_relative = false
+material = SubResource("ShaderMaterial_6snss")
+position = Vector2(233, 156)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ol3gn")
+animation = &"wib"
+script = ExtResource("5_7kvbf")
+
+[node name="Pendulum" parent="Node2D/liquid" unique_id=740982854 instance=ExtResource("4_3nstc")]
+unique_name_in_owner = true
+
+[node name="Panel" type="Panel" parent="." unique_id=1608567558]
+z_index = 13
+layout_mode = 0
+offset_left = 4.0
+offset_top = -84.0
+offset_right = 279.0
+offset_bottom = 61.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wkwhk")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1803173734]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 0
+offset_left = 13.0
+offset_top = 48.0
+offset_right = 270.0
+offset_bottom = 141.0
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="Panel" unique_id=1193175053]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 118.0
+offset_right = 49.0
+offset_bottom = 141.0
+
+[node name="Label2" type="Label" parent="Panel" unique_id=277825973]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 18.0
+offset_right = 265.0
+offset_bottom = 41.0
+text = "name"
+horizontal_alignment = 1
+
+[node name="spell" type="Area2D" parent="." unique_id=1671782137]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spell" unique_id=79575037]
+position = Vector2(40, 117)
+shape = SubResource("CircleShape2D_6snss")
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="Panel/Label" to="." method="_on_label_mouse_entered"]
+[connection signal="area_entered" from="spell" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="spell" to="." method="_on_area_2d_area_exited"]
